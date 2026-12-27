@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "jev-sidecar": {
+      "command": "node",
+      "args": [
+        "/Users/trinhhao/Antigravity/jev-sidecar/bin/jev-sidecar.mjs",
+        "serve-mcp",
+        "--provider",
+        "auto"
+      ],
+      "env": {
+        "TYPESAFE_API_KEY": "${TYPESAFE_API_KEY}",
+        "OPENROUTER_API_KEY": "${OPENROUTER_API_KEY}"
+      }
+    }
+  }
+}

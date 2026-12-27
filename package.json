@@ -1,0 +1,36 @@
+{
+  "name": "jev-sidecar",
+  "version": "0.1.0",
+  "description": "Unified Jev System-One MCP Sidecar: policy-aware routing, multi-step planning, mixed primitives, and verbatim context compaction for Antigravity and Claude Code.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "jev-sidecar": "./bin/jev-sidecar.mjs"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test dist-test/*.test.js",
+    "test:src": "node --import tsx --test tests/*.test.ts",
+    "start:mcp": "node ./bin/jev-sidecar.mjs serve-mcp"
+  },
+  "dependencies": {
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
